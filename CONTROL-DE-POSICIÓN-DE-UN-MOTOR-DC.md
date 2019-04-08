@@ -111,6 +111,7 @@ El esquema de montaje no es demasiado complicado. Por un lado, suministramos la 
 Además, tenemos que alimentar la electrónica del módulo mediante el pin VCC. El rango de tensión para VCC es 2.7 a 5.5V. </p>
 Para el control del módulo Los pines AIN1, AIN2 Y PWMA controlan el canal A, mientras que los pines BIN1, BIN2, y PWMB controlan el canal B. </p>
 Finalmente, el pin STBY controla el modo Standby. Debemos ponerlo en HIGH para activar el motor. Podemos conectarlo a un pin digital de Arduino, si queremos poder activar el modo Standby, o conectarlo a VCC si queremos dejarlo permanentemente desconectado. 
+</p>
 
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h.PNG">
@@ -171,7 +172,7 @@ El esquema de la fuente con las dos salidas de 6v para los motores y 5v para el 
 El material que hemos utilizado es aluminio para formar nuestro chasis.Donde irán todos los componentes que hemos explicado anteriormente : motor + encoder, y dos placas, una con el atmega y puente h y la otra para la fuente alimentación. </p>
 Usamos metacrilato para que nadie pueda tocar ningún componente excepto la aguja para regular la modulación angular. </p>
 
-1-Primeramente, vemos como funciona el Encoder, como poder juntarlo junto al motor y como programarlo para que nos refleje los pulsos. </p>
+1- Primeramente, vemos como funciona el Encoder, como poder juntarlo junto al motor y como programarlo para que nos refleje los pulsos. </p>
 
 El codificador detecta la rotación del disco magnético y proporciona una resolución de 12 pulsos por revolución del eje del motor cuando se cuentan ambos bordes de los dos canales. 
 
@@ -190,7 +191,7 @@ Una vez soldado el encoder con el motor procedemos hacer el conexionado con el a
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/motor%20%2B%20encoder%20%2B%20arduino.PNG">
 </p>
 
-2-Ahora una vez puesto en funcionamiento el encoder y su lectura pondremos a girar el motor pero automáticamente mediante programación  (esta vez sin la lectura del encoder) </p>
+2- Ahora una vez puesto en funcionamiento el encoder y su lectura pondremos a girar el motor pero automáticamente mediante programación  (esta vez sin la lectura del encoder) </p>
 
 El TB6612FNG es un controlador (driver) de motores que nos permite manejar dos motores de corriente continua desde Arduino, variando tanto la velocidad como el sentido de giro. </p>
 
@@ -200,7 +201,7 @@ Conexionado:
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
-3-Ahora toca unir todo para que le demos un giro al motor y que nos lea los pulsos mediante el encoder. El giro lo damos gracias al chip TB6612FNG. </p>
+3- Ahora toca unir todo para que le demos un giro al motor y que nos lea los pulsos mediante el encoder. El giro lo damos gracias al chip TB6612FNG. </p>
 
 Conexionado: 
 
@@ -208,7 +209,7 @@ Conexionado:
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
-4-Hemos hecho un avance muy bueno pero la clave para leer una programación con distintos elementos sin que estos perjudiquen el ritmo de la programación el comando MILIS. </p>
+4- Hemos hecho un avance muy bueno pero la clave para leer una programación con distintos elementos sin que estos perjudiquen el ritmo de la programación el comando MILIS. </p>
 Primeramente hay que saber como programar algo básico mediante milis, nosotros hemos usado con unos leds para que se enciendan y se apagan con un tiempo.
 
 <p align="center">
@@ -222,13 +223,13 @@ Programación:
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
-6-Ahora aplicaremos ese código de Milis pero a los motores haciéndolos mover los motores a los lados mediante el tiempo de Milis.  Le hemos unido el encoder para que haga la lectura también en el monitor serie. 
+6- Ahora aplicaremos ese código de Milis pero a los motores haciéndolos mover los motores a los lados mediante el tiempo de Milis. Le hemos unido el encoder para que haga la lectura también en el monitor serie. 
 
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
-7-Finalmente le ponemos el PID en su totalidad para que corrija totalmente el PROPORCIONAL, INTEGRAL Y DERIVATIVO.
+7- Finalmente le ponemos el PID en su totalidad para que corrija totalmente el PROPORCIONAL, INTEGRAL Y DERIVATIVO.
 
 ## PUESTA EN MARCHA Y AJUSTES
 
