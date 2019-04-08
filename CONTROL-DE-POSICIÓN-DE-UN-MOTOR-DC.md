@@ -1,25 +1,27 @@
 ## INTRODUCCIÓN
-La empresa Gitronik constituido por Tomas y Joseba ha hecho un proyecto el cual se basa en hacer un control de posición de un motor DC mediante PID.  </p>
+La empresa Gitronik constituido por Tomas y Joseba ha hecho un proyecto el cual se basa en hacer un control de posición de un motor DC mediante PID. </p>
 Explicaremos como hacer paso a paso este proyecto y dando explicaciones teóricas y prácticas de cada bloque que tiene.
 
 ## OBJETIVO
 El objetivo inicial de este proyecto es poder manipular una flecha libremente y este automáticamente que retorne a su posición de inicio sin que este pierda ni un pulso en su camino. 
 ## MEMORIA DE FUNCIONAMIENTO
-Como hemos mencionado anteriormente en este apartado explicaremos cada bloque de materiales y herramientas usadas:
--Placa Arduino uno </p>
--Micro Motorreductor DC 6V </p>
--Encoder magnético para micro motorreductor	</p>
--Driver puente H TB6612FNG </p>
--Potenciómetro de 10K	</p>
--Fuente de alimentación </p>
--Chasis </p>
+Como hemos mencionado anteriormente en este apartado explicaremos cada bloque de materiales y herramientas usadas: </p>
+- Placa Arduino uno </p>
+- Micro Motorreductor DC 6V </p>
+- Encoder magnético para micro motorreductor </p>
+- Driver puente H TB6612FNG </p>
+- Potenciómetro de 10K	</p>
+- Fuente de alimentación </p>
+- Chasis </p>
 
-## Placa Arduino uno
+### Placa Arduino uno
 
 Arduino uno es una placa electrónica con un microcontrolador ATmega328 , cuenta con 14 entradas/salidas digitales, de las cuales 6 son PWM( los pines : 3,5,6,9,10,11) y otras 6 son entradas analógicas (A1,A2,A3,A4,A5,A6).También incluye un resonador cerámico de 16 MHz, un conector USB, un conector de alimentación, una cabecera ICSP y un botón de reseteo. 
+
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduino.PNG">
 </p>
+
 ### Características técnicas de Arduino Uno
 - Voltaje entrada (recomendado): 7-12V </p>
 -Voltaje entrada (limites): 6-20V </p>
@@ -33,37 +35,38 @@ Arduino uno es una placa electrónica con un microcontrolador ATmega328 , cuenta
  
 Mirando a la placa desde la parte de arriba, este es el esquema de lo que puedes ver.
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduinoesquema.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduinoesquema.PNG">
 </p>
 
 ### Empezando según las agujas del reloj:
--Terminal de referencia analógica (naranja) </p>
--Tierra digital (verde claro) </p>
--Terminales digitales 2-13 (verde) </p>
--Terminales digitales 0-1/ E/S serie – TX/RX (verde oscuro) – Estos pines no se pueden utilizar como e/s digitales (digitalRead() y digitalWrite()) si estás utilizando comunicación serie (por ejemplo Serial.begin). </p>
--Botón de reinicio – S1 (azul oscuro) </p>
--Programador serie en circuito “In-circuit Serial Programmer” o “ICSP” (azul celeste). </p>
--Terminales de entrada analógica 0-5 (azul claro) </p>
--Terminales de alimentación y tierra (alimentación: naranja, tierras: naranja claro) </p>
--Entrada de alimentación externa (9-12VDC) – X1 (rosa) </p>
--Selector de alimentación externa o por USB (coloca un jumper en los dos pines más cercanos de la alimentación que quieras) – SV1 (púrpura). En las versiones nuevas de Arduino la selección de alimentación es automática por lo que puede que no tengas este selector. </p>
--USB (utilizado para subir programas a la placa y para comunicaciones serie entre la placa y el ordenador; puede utilizarse como alimentación de la placa) (amarillo) </p>
+- Terminal de referencia analógica (naranja) </p>
+- Tierra digital (verde claro) </p>
+- Terminales digitales 2-13 (verde) </p>
+- Terminales digitales 0-1/ E/S serie – TX/RX (verde oscuro) – Estos pines no se pueden utilizar como e/s digitales (digitalRead() y digitalWrite()) si estás utilizando comunicación serie (por ejemplo Serial.begin). </p>
+- Botón de reinicio – S1 (azul oscuro) </p>
+- Programador serie en circuito “In-circuit Serial Programmer” o “ICSP” (azul celeste). </p>
+- Terminales de entrada analógica 0-5 (azul claro) </p>
+- Terminales de alimentación y tierra (alimentación: naranja, tierras: naranja claro) </p>
+- Entrada de alimentación externa (9-12VDC) – X1 (rosa) </p>
+- Selector de alimentación externa o por USB (coloca un jumper en los dos pines más cercanos de la alimentación que quieras) </p>
+– SV1 (púrpura). En las versiones nuevas de Arduino la selección de alimentación es automática por lo que puede que no tengas este selector. </p>
+- USB (utilizado para subir programas a la placa y para comunicaciones serie entre la placa y el ordenador; puede utilizarse como alimentación de la placa) (amarillo) </p>
 Nosotros hemos usado una placa de arduino Uno para hacer pruebas junto con un protoboard pero a la hora del montaje final hemos decidido poner el ATmega 328P independientemente de la placa arduino ya que así reduciremos el espacio y podremos crear nuestro circuito mediante la PCB y que todos los elementos queden unidos sin necesitar “cables”.
  
 Esquema del ATmega 328P:
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/atmg.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/atmg.PNG">
 </p>
 
 La buena noticia es que podemos programarlo directamente en la protoboard conectando los pines TX y RX a la placa Arduino. Ojo, antes hay que quitar el Atmega328P que hay en la placa Arduino
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/ConexionArduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/ConexionArduino.PNG">
 </p>
 
 
- ## -Micro Motorreductor DC 6V:
+## Micro Motorreductor DC 6V:
 
 Usaremos un motor-reductor pequeño pero con una gran potencia, es de corriente continua con escobillas y dispone de una reductora de salida con relación a 100:1. Dispone de un eje trasero del motor extendido el cual le permite colocar un sensor óptico de rotación. Ideal para aplicar encoder que configurándose nos proporcionan velocidad y posición del motor. La alimentación de este motor ideal es de 6v aunque se le puede alimentar con 9v pero se acortaría la vida de este. </p>
 
@@ -105,13 +108,13 @@ Para el control del módulo Los pines AIN1, AIN2 Y PWMA controlan el canal A, mi
 Finalmente, el pin STBY controla el modo Standby. Debemos ponerlo en HIGH para activar el motor. Podemos conectarlo a un pin digital de Arduino, si queremos poder activar el modo Standby, o conectarlo a VCC si queremos dejarlo permanentemente desconectado. </p>
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h.PNG">
 </p>
 
 La conexión, vista desde Arduino quedaría de la siguiente forma.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/arduino%20terminales.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/arduino%20terminales.PNG">
 </p>
 
 ### Características:
@@ -125,7 +128,7 @@ Incluye disipador de aluminio </p>
 ## Potenciómetro de 10K
 A nivel interno, la estructura de un potenciómetro es la siguiente:
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/potenciometro.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/potenciometro.PNG">
 </p>
 
 Un potenciómetro son 2 resistencias conectadas en serie. A partir del nodo que se forma entre estas dos resistencias tenemos un terminal, el cual será la pata del centro en un potenciómetro de 3 patas. El símbolo utilizado para representar un potenciómetro en un diagrama de circuitos es: </p>
@@ -145,13 +148,13 @@ Así es como se genera una señal eléctrica en forma de pulsos, conocida como m
 -El cuarto paso son los dos reguladores, el 7805 y 7806.  </p>
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/regulador.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/regulador.PNG">
 </p>
 
 El esquema de la fuente con las dos salidas de 6v para los motores y 5v para el arduino:
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/fuente%20alimentacion.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/fuente%20alimentacion.PNG">
 </p>
 
 ## CONSTRUCCIÓN PASO A PASO Chasis
@@ -163,7 +166,7 @@ Usamos metacrilato para que nadie pueda tocar ningún componente excepto la aguj
 El codificador detecta la rotación del disco magnético y proporciona una resolución de 12 pulsos por revolución del eje del motor cuando se cuentan ambos bordes de los dos canales. 
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/encoder.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/encoder.PNG">
 </p>
 
 
@@ -173,7 +176,7 @@ https://www.youtube.com/watch?v=iwW8ozNg8xc  </p>
 Una vez soldado el encoder con el motor procedemos hacer el conexionado con el arduino.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/motor%20%2B%20encoder%20%2B%20arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/motor%20%2B%20encoder%20%2B%20arduino.PNG">
 </p>
 
 2-Ahora una vez puesto en funcionamiento el encoder y su lectura pondremos a girar el motor pero automáticamente mediante programación  (esta vez sin la lectura del encoder) </p>
@@ -183,33 +186,33 @@ El TB6612FNG es un controlador (driver) de motores que nos permite manejar dos m
 Conexionado: 
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
 3-Ahora toca unir todo para que le demos un giro al motor y que nos lea los pulsos mediante el encoder. El giro lo damos gracias al chip TB6612FNG. </p>
 
 Conexionado: 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
 4-Hemos hecho un avance muy bueno pero la clave para leer una programación con distintos elementos sin que estos perjudiquen el ritmo de la programación el comando MILIS. </p>
 Primeramente hay que saber como programar algo básico mediante milis, nosotros hemos usado con unos leds para que se enciendan y se apagan con un tiempo.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/arduino%20y%20led.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/arduino%20y%20led.PNG">
 </p>
 
 5- Ahora le aplicaremos el Milis visto anteriormente pero para la lectura del encoder. </p>
 Programación: 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
 6-Ahora aplicaremos ese código de Milis pero a los motores haciéndolos mover los motores a los lados mediante el tiempo de Milis.  Le hemos unido el encoder para que haga la lectura también en el monitor serie. 
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
 
 7-Finalmente le ponemos el PID en su totalidad para que corrija totalmente el PROPORCIONAL, INTEGRAL Y DERIVATIVO.
@@ -221,54 +224,55 @@ Para ello hemos ido haciendo cada bloque por separado y al final los hemos junta
 
 
 ## PRESUPUESTO
-     Para nuestro proyecto hemos sido minimalistas usando los recursos que teníamos a nuestro alcance pero haremos el presupuesto del hipotético caso de que hubiésemos comprado todos los componentes para hacer nuestro proyecto. </p>
+
+Para nuestro proyecto hemos sido minimalistas usando los recursos que teníamos a nuestro alcance pero haremos el presupuesto del hipotético caso de que hubiésemos comprado todos los componentes para hacer nuestro proyecto. </p>
 
 Hemos usado un ATM 328 y para cargar el programa hemos usado arduino uno. 
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/Arduino.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/Arduino.PNG">
 </p>
 
 Para controlar el giro del motor hemos usado el chip TB6612FNG que es el puente h.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/puente%20h.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/puente%20h.PNG">
 </p>
 
 Para girar el motor necesitamos un motor y para contar las vueltas que da el motor utilizamos un encoder. El motor es un motor pololu de 6v 1100rpm y 100mA.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/motor.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/motor.PNG">
 </p>
 
 El precio del encoder es el par, para nuestro proyecto necesitamos uno.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/encoder.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/encoder.PNG">
 </p>
 
 Para hacer algunas conexiones hemos usado algunos cables.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/tira%20cables.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/tira%20cables.PNG">
 </p>
 
 Para diseñar el chasis de nuestro controlador PID hemos escogido aluminio. Ya que es un material consistente y estéticamente bonito.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/tira%20cables.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/tira%20cables.PNG">
 </p>
 
 Para acabar con el chasis hemos colocado alguna pieza de madera, para que el diseño quede los más compacto posible.
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/plancha%20madera.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/plancha%20madera.PNG">
 </p>
 
 El transformador lo necesitamos para diseñar la fuente de alimentación
 
 <p align="center">
-  <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/transformador.PNG">
+  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20presupuesto/transformador.PNG">
 </p>
 
 ### Total precio:
