@@ -24,16 +24,17 @@ Arduino uno es una placa electrónica con un microcontrolador ATmega328 , cuenta
 
 ### Características técnicas de Arduino Uno
 - Voltaje entrada (recomendado): 7-12V </p>
--Voltaje entrada (limites): 6-20V </p>
--Digital I/O Pins: 14 (de los cuales 6 son salida PWM) </p>
--Entradas Analogicas: 6 </p>
--DC Current per I/O Pin: 40 mA </p>
--DC Current parar 3.3V Pin: 50 mA </p>
--Flash Memory: 32 KB (ATmega328) de los cuales 0.5 KB son de arranque </p>
--SRAM: 2 KB (ATmega328) </p>
--EEPROM: 1 KB (ATmega328) </p>
+- Voltaje entrada (limites): 6-20V </p>
+- Digital I/O Pins: 14 (de los cuales 6 son salida PWM) </p>
+- Entradas Analogicas: 6 </p>
+- DC Current per I/O Pin: 40 mA </p>
+- DC Current parar 3.3V Pin: 50 mA </p>
+- Flash Memory: 32 KB (ATmega328) de los cuales 0.5 KB son de arranque </p>
+- SRAM: 2 KB (ATmega328) </p>
+- EEPROM: 1 KB (ATmega328) </p>
  
 Mirando a la placa desde la parte de arriba, este es el esquema de lo que puedes ver.
+
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduinoesquema.PNG">
 </p>
@@ -73,6 +74,7 @@ Usaremos un motor-reductor pequeño pero con una gran potencia, es de corriente 
 Dato importante a coger en cuenta es que el eje de salida puede girar a valores alimentados desde 0,5v lo cual nos proporciona el control de velocidad de 0,5v a 6v.
 
 ### Características:
+
 Voltaje nominal de funcionamiento: 6V (9V máximo) </p>
 Relación de la reductora: 100:1 </p>
 Velocidad de giro en vacío (a 6V): 320 rpm </p>
@@ -84,6 +86,7 @@ Peso: 9.6 gr </p>
 Diámetro del eje de salida: 3 mm (dispone de un chaflán para mejorar su sujeción) </p>
 
 ## Encoder magnético para micro motorreductor
+
 El encoder provee 12 pulsos por revolución en el eje del motor y funciona desde 2.7V a 18V. </p>
 
  El encoder detecta la rotación del disco magnético y proporciona una resolución de 12 pulsos por revolución del eje del motor. Para calcular los pulsos por revolución en el eje de salida del reductor debes multiplicar la relación de transmisión por 12. </p>
@@ -93,12 +96,14 @@ Una vez que los pads están soldados a los dos terminales, los cables del motor 
 Estos sensores son alimentados a través de las conexiones VCC y GND y aceptan un amplio rango de voltajes de alimentación, desde 2.7V a 18V. Las señales de salida de los sensores a los cuales puedes acceder a través de las conexiones OUT A y OUT B para cada canal respectivamente, te van a dar una señal de 0V a VCC (de acuerdo a la alimentación). Los sensores incluyen un comparador que previene de obtener señales con ruido y mejora mucho la señal de salida, como se puede observar en la siguiente imagen. </p>
 
 ### Características:
-Voltaje de operación: 2.7 v - 18v </p>
-Dimensiones: 10.6 mm x 11.6 mm </p>
-Peso: 1.0 gr. </p>
-Se venden en Pares </p>
+
+- Voltaje de operación: 2.7 v - 18v </p>
+- Dimensiones: 10.6 mm x 11.6 mm </p>
+- Peso: 1.0 gr. </p>
+- Se venden en Pares </p>
 	
 ## Driver puente H TB6612FNG
+
 El TB6612FNG es un controlador (driver) de motores que nos permite manejar dos motores de corriente continua desde Arduino, variando tanto la velocidad como el sentido de giro. También permite controlar intensidades de corriente superiores, siendo capaz de suministrar 1.2A por canal de forma continua, y 3.2A de pico. Recordar que el L298N tiene una intensidad máxima teórica de 2A, pero las pérdidas hacen que en la práctica sólo pueda suministrar 0.8-1A. </p>
 Además, el TB6612FNG no tiene la caída de tensión que sí tiene el L298N debido a sus transistores BJT, que podían llegar a ser superiores a 3V. En su lugar, el TB6612FNG se comporta como una pequeña resistencia de 0.5 Ohm. </p>
 
@@ -118,15 +123,18 @@ La conexión, vista desde Arduino quedaría de la siguiente forma.
 </p>
 
 ### Características:
-Puente H dual, controla dos motores al mismo tiempo </p>
-Voltaje de alimentación: 5V </p>
-Motores de hasta 15V </p>
-Consumo de corriente: 1A continuo, picos de hasta 3.2A </p>
-Medidas: 20mm x 20mm </p>
-Incluye disipador de aluminio </p>
+
+- Puente H dual, controla dos motores al mismo tiempo </p>
+- Voltaje de alimentación: 5V </p>
+- Motores de hasta 15V </p>
+- Consumo de corriente: 1A continuo, picos de hasta 3.2A </p>
+- Medidas: 20mm x 20mm </p>
+- Incluye disipador de aluminio </p>
 
 ## Potenciómetro de 10K
+
 A nivel interno, la estructura de un potenciómetro es la siguiente:
+
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/potenciometro.PNG">
 </p>
@@ -137,15 +145,16 @@ Es, básicamente, el símbolo de una resistencia con una flecha que nos indica q
 Fuente de alimentación </p>
 Vamos a usar una fuente de alimentación para alimentar el arduino 5v y el motor a 6v. Para ello hemos diseñado una placa en la PCB, lo más reducida posible y con la siguiente configuración: </p>
 
--El primer paso es el transformador, lo alimentamos a 230v (AC) y nos proporciona 9V (DC) y 2A. </p>
+- El primer paso es el transformador, lo alimentamos a 230v (AC) y nos proporciona 9V (DC) y 2A. </p>
 
--El segundo paso es el puente de diodos: </p>
+- El segundo paso es el puente de diodos: </p>
+
 En el caso del puente de diodos, que consta de cuatro de estos, la disposición de los mismos tiene que ser muy específica, guiándose por lo que se llama configuración de rectificación. Así es como logra terminar con una mitad de ciclo de corriente alterna de entrada, dejando pasar únicamente la otra mitad por medio del puente, pero siempre haciendo que el polo positivo y el negativo salgan por los mismos diodos para conseguir la inversión completa. </p>
 Así es como se genera una señal eléctrica en forma de pulsos, conocida como media onda de rectificación. Para que pueda ser usada, se ha de estabilizar para que se forme una señal de corriente DC completa, como se conoce, y para lo que se suelen usar condensadores. </p>
  
--El tercer paso es un condensador de 4.700uF y 25V lo utilizamos para que ninguno de los reguladores sufra alguna imperfección </p>
+- El tercer paso es un condensador de 4.700uF y 25V lo utilizamos para que ninguno de los reguladores sufra alguna imperfección </p>
  
--El cuarto paso son los dos reguladores, el 7805 y 7806.  </p>
+- El cuarto paso son los dos reguladores, el 7805 y 7806.  </p>
 
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/regulador.PNG">
@@ -158,6 +167,7 @@ El esquema de la fuente con las dos salidas de 6v para los motores y 5v para el 
 </p>
 
 ## CONSTRUCCIÓN PASO A PASO Chasis
+
 El material que hemos utilizado es aluminio para formar nuestro chasis.Donde irán todos los componentes que hemos explicado anteriormente : motor + encoder, y dos placas, una con el atmega y puente h y la otra para la fuente alimentación. </p>
 Usamos metacrilato para que nadie pueda tocar ningún componente excepto la aguja para regular la modulación angular. </p>
 
@@ -171,6 +181,7 @@ El codificador detecta la rotación del disco magnético y proporciona una resol
 
 
 En este video se explica muy bien cómo se suelda el encoder al motor DC= </p>
+
 https://www.youtube.com/watch?v=iwW8ozNg8xc  </p>
 
 Una vez soldado el encoder con el motor procedemos hacer el conexionado con el arduino.
@@ -192,6 +203,7 @@ Conexionado:
 3-Ahora toca unir todo para que le demos un giro al motor y que nos lea los pulsos mediante el encoder. El giro lo damos gracias al chip TB6612FNG. </p>
 
 Conexionado: 
+
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
@@ -205,6 +217,7 @@ Primeramente hay que saber como programar algo básico mediante milis, nosotros 
 
 5- Ahora le aplicaremos el Milis visto anteriormente pero para la lectura del encoder. </p>
 Programación: 
+
 <p align="center">
   <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/puente%20h%20%2C%20pila%20%2C%20motor%20%2C%20encoder%20y%20arduino.PNG">
 </p>
@@ -218,6 +231,7 @@ Programación:
 7-Finalmente le ponemos el PID en su totalidad para que corrija totalmente el PROPORCIONAL, INTEGRAL Y DERIVATIVO.
 
 ## PUESTA EN MARCHA Y AJUSTES
+
 Para la puesta en marcha tenemos dos hitos. El primero es la programación de arduino, es un programa complejo y que lo hemos tenido que ajustar hasta conseguir lograr el objetivo que queremos , que sea lo más exacto posible y que no  pierda ningún pulso del encoder. </p>
 El segundo hito es la parte mecánica y electrónica de nuestro reto. Todo lo que conlleva placas, soldaduras, chasis...  </p>
 Para ello hemos ido haciendo cada bloque por separado y al final los hemos juntado para finalizar nuestro proyecto, un controlador PID. La mayor dificultad es que lo hemos tenido que hacer lo más reducido posible, hasta conseguir que nos gustase el resultado de todo el conjunto. </p>
@@ -276,17 +290,18 @@ El transformador lo necesitamos para diseñar la fuente de alimentación
 </p>
 
 ### Total precio:
--Arduino :            13.39$ </p>
--Puente H:           0,92$ </p>
--Motor:                15,79$ </p>
--Encoder:             4,04$ </p>
--Tira cables:         0,97$ </p>
--Aluminio:             7,75$ </p>
--Metacrilato:         2,24$ </p>
--Madera:              0,81$ </p>
--Transformador:   6,55$ </p>
 
-### -Total Presupuesto: 38.62$              Iva más gastos de envío incluido.
+- Arduino :            13.39$ </p>
+- Puente H:            0,92$ </p>
+- Motor:               15,79$ </p>
+- Encoder:             4,04$ </p>
+- Tira cables:         0,97$ </p>
+- Aluminio:            7,75$ </p>
+- Metacrilato:         2,24$ </p>
+- Madera:              0,81$ </p>
+- Transformador:       6,55$ </p>
+
+### Total Presupuesto: 38.62$              Iva más gastos de envío incluido.
 
 ##   CONCLUSIONES
 El comienzo del reto fue complicado, ya que hemos utilizado arduino pero no al nivel de hacer un controlador PID. Por este motivo las primeras semanas fueron complicadas pero con el paso del tiempo y los consejos de nuestro profesor hemos sido capaces de hacerlo, entenderlo y de estar satisfechos con el trabajo que hemos realizado. 
