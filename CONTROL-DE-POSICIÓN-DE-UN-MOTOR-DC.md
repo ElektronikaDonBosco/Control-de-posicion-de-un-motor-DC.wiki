@@ -164,7 +164,7 @@ Así es como se genera una señal eléctrica en forma de pulsos, conocida como m
 El esquema de la fuente con las dos salidas de 6v para los motores y 5v para el arduino:
 
 <p align="center">
-  <img width="460" height="300" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/fuente%20alimentacion.PNG">
+  <img width="460" height="400" src="https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/fuente%20alimentacion.PNG">
 </p>
 
 ## CONSTRUCCIÓN PASO A PASO Chasis
