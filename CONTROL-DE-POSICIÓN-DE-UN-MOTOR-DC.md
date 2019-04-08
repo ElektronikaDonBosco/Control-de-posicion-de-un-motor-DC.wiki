@@ -309,20 +309,20 @@ El comienzo del reto fue complicado, ya que hemos utilizado arduino pero no al n
 
 ##    REFERENCIAS
 
--Aquí pondremos la información de la placa del arduino: </p>
+- Aquí pondremos la información de la placa del arduino: </p>
 
 http://www.iescamp.es/miarduino/2016/01/21/placa-arduino-uno/   </p>
 
 - La primera referencia a sido un video en youtube de un controlador PID , nos llamó la atención y nuestro profesor nos propuso hacerlo . Nuestra respuesta fue que si , aquí os dejamos el link </p>
 https://www.youtube.com/watch?v=fusr9eTceEo&t=99s  </p>
 
--La información sobre controlador PID es muy escasa , indagando encontramos al creador y diseñador del video del que hemos hablando anteriormente. Su nombre es Gregory L.Holst , mejor que veáis las cosas que a creado , un autentico crack. </p>
+- La información sobre controlador PID es muy escasa , indagando encontramos al creador y diseñador del video del que hemos hablando anteriormente. Su nombre es Gregory L.Holst , mejor que veáis las cosas que a creado , un autentico crack. </p>
 http://www.gregoryholst.com/  </p>
 
--Para hacer el ATmega 328P independientemente del arduino se puede mirar en este link que explica completamente como quemar y poder hacer las conexiones. </p>
+- Para hacer el ATmega 328P independientemente del arduino se puede mirar en este link que explica completamente como quemar y poder hacer las conexiones. </p>
 
 http://www.digilogic.es/atmega328p-independiente-de-arduino-standalone/  </p>
 
- -Donde mayor problemas hemos tenido ha sido en la programación de arduino, donde no teníamos ningún tipo de referencia, ya que Gregory no da ninguna información de lo que ha creado.  </p>
+- Donde mayor problemas hemos tenido ha sido en la programación de arduino, donde no teníamos ningún tipo de referencia, ya que Gregory no da ninguna información de lo que ha creado.  </p>
 
--Hemos tenido los consejos y ayuda de nuestro profesor y esa es nuestra mayor referencia.  Las fuentes de información que hemos encontrado en internet eran malas, ya que en el video hacen una cosa y cuando lo pruebas tu mismo hacen otra cosa. Por lo tanto nuestra única y gran referencia la hemos tenido 
+- Hemos tenido los consejos y ayuda de nuestro profesor y esa es nuestra mayor referencia.  Las fuentes de información que hemos encontrado en internet eran malas, ya que en el video hacen una cosa y cuando lo pruebas tu mismo hacen otra cosa. Por lo tanto nuestra única y gran referencia la hemos tenido 
