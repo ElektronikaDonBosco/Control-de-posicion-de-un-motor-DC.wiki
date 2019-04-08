@@ -35,6 +35,7 @@ Mirando a la placa desde la parte de arriba, este es el esquema de lo que puedes
 <p align="center">
   <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/Arduinoesquema.PNG">
 </p>
+
 ### Empezando según las agujas del reloj:
 -Terminal de referencia analógica (naranja) </p>
 -Tierra digital (verde claro) </p>
@@ -49,7 +50,7 @@ Mirando a la placa desde la parte de arriba, este es el esquema de lo que puedes
 -USB (utilizado para subir programas a la placa y para comunicaciones serie entre la placa y el ordenador; puede utilizarse como alimentación de la placa) (amarillo) </p>
 Nosotros hemos usado una placa de arduino Uno para hacer pruebas junto con un protoboard pero a la hora del montaje final hemos decidido poner el ATmega 328P independientemente de la placa arduino ya que así reduciremos el espacio y podremos crear nuestro circuito mediante la PCB y que todos los elementos queden unidos sin necesitar “cables”.
  
-esquema del ATmega 328P:
+Esquema del ATmega 328P:
 
 <p align="center">
   <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/atmg.PNG">
@@ -93,13 +94,6 @@ Voltaje de operación: 2.7 v - 18v </p>
 Dimensiones: 10.6 mm x 11.6 mm </p>
 Peso: 1.0 gr. </p>
 Se venden en Pares </p>
-
-
-
-
-
-
-
 	
 ## Driver puente H TB6612FNG
 El TB6612FNG es un controlador (driver) de motores que nos permite manejar dos motores de corriente continua desde Arduino, variando tanto la velocidad como el sentido de giro. También permite controlar intensidades de corriente superiores, siendo capaz de suministrar 1.2A por canal de forma continua, y 3.2A de pico. Recordar que el L298N tiene una intensidad máxima teórica de 2A, pero las pérdidas hacen que en la práctica sólo pueda suministrar 0.8-1A. </p>
@@ -134,8 +128,6 @@ A nivel interno, la estructura de un potenciómetro es la siguiente:
   <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/potenciometro.PNG">
 </p>
 
-
-
 Un potenciómetro son 2 resistencias conectadas en serie. A partir del nodo que se forma entre estas dos resistencias tenemos un terminal, el cual será la pata del centro en un potenciómetro de 3 patas. El símbolo utilizado para representar un potenciómetro en un diagrama de circuitos es: </p>
 
 Es, básicamente, el símbolo de una resistencia con una flecha que nos indica que podemos variar su valor. En el caso de Gitronic utilizaremos tres potenciómetros de 10K cada uno. </p>	
@@ -166,8 +158,6 @@ El esquema de la fuente con las dos salidas de 6v para los motores y 5v para el 
 El material que hemos utilizado es aluminio para formar nuestro chasis.Donde irán todos los componentes que hemos explicado anteriormente : motor + encoder, y dos placas, una con el atmega y puente h y la otra para la fuente alimentación. </p>
 Usamos metacrilato para que nadie pueda tocar ningún componente excepto la aguja para regular la modulación angular. </p>
 
-
-
 1-Primeramente, vemos como funciona el Encoder, como poder juntarlo junto al motor y como programarlo para que nos refleje los pulsos. </p>
 
 El codificador detecta la rotación del disco magnético y proporciona una resolución de 12 pulsos por revolución del eje del motor cuando se cuentan ambos bordes de los dos canales. 
@@ -185,7 +175,6 @@ Una vez soldado el encoder con el motor procedemos hacer el conexionado con el a
 <p align="center">
   <img width="460" height="300" src=" https://github.com/ElektronikaDonBosco/Control-de-posicion-de-un-motor-DC/blob/master/Im%C3%A1genes%20proyecto/motor%20%2B%20encoder%20%2B%20arduino.PNG">
 </p>
-
 
 2-Ahora una vez puesto en funcionamiento el encoder y su lectura pondremos a girar el motor pero automáticamente mediante programación  (esta vez sin la lectura del encoder) </p>
 
@@ -315,9 +304,5 @@ http://www.gregoryholst.com/  </p>
 http://www.digilogic.es/atmega328p-independiente-de-arduino-standalone/  </p>
 
  -Donde mayor problemas hemos tenido ha sido en la programación de arduino, donde no teníamos ningún tipo de referencia, ya que Gregory no da ninguna información de lo que ha creado.  </p>
-
-
-
-
 
 -Hemos tenido los consejos y ayuda de nuestro profesor y esa es nuestra mayor referencia.  Las fuentes de información que hemos encontrado en internet eran malas, ya que en el video hacen una cosa y cuando lo pruebas tu mismo hacen otra cosa. Por lo tanto nuestra única y gran referencia la hemos tenido 
