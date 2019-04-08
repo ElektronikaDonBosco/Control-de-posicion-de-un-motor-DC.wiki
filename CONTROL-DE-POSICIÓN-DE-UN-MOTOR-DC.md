@@ -310,7 +310,6 @@ El comienzo del reto fue complicado, ya que hemos utilizado arduino pero no al n
 ##    REFERENCIAS
 
 - Aquí pondremos la información de la placa del arduino: </p>
-
 http://www.iescamp.es/miarduino/2016/01/21/placa-arduino-uno/   </p>
 
 - La primera referencia a sido un video en youtube de un controlador PID , nos llamó la atención y nuestro profesor nos propuso hacerlo . Nuestra respuesta fue que si , aquí os dejamos el link </p>
@@ -320,7 +319,6 @@ https://www.youtube.com/watch?v=fusr9eTceEo&t=99s  </p>
 http://www.gregoryholst.com/  </p>
 
 - Para hacer el ATmega 328P independientemente del arduino se puede mirar en este link que explica completamente como quemar y poder hacer las conexiones. </p>
-
 http://www.digilogic.es/atmega328p-independiente-de-arduino-standalone/  </p>
 
 - Donde mayor problemas hemos tenido ha sido en la programación de arduino, donde no teníamos ningún tipo de referencia, ya que Gregory no da ninguna información de lo que ha creado.  </p>
